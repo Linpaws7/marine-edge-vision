@@ -1,0 +1,7 @@
+-r requirements.txt
+onnxruntime==1.32.0
+onnx==1.23.2
+ml_dtypes==0.7.0
+protobuf==7.37.0
+pytest==9.2.0
+httpx2==2.18.1

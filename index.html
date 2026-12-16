@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marine Edge · Detection review</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="reports/summary.js"></script>
+<script defer src="dashboard.js"></script>
+</head>
+<body>
+<header><div><strong>Marine Edge</strong><span>Underwater survey &nbsp; / &nbsp; MOUSS</span></div></header>
+<main>
+<h1>Fish detection review</h1>
+<p id="host"></p>
+<div class="grid">
+<section>
+<label>Tracking demo <select id="variant"><option value="fp32">FP32</option><option value="int8">Mixed INT8</option></select></label>
+<video controls muted loop playsinline preload="metadata" poster="demo/preview.jpg" src="demo/tracks.mp4" aria-label="Underwater fish tracks with identifiers and confidence scores"></video>
+<p>34 survey frames at 5 fps. Amber marks a low-confidence match. Tracks can merge or split. <a id="tracklog" href="demo/tracks.csv" download>Track log ↓</a></p>
+</section>
+<section class="chart">
+<h2>Detection quality</h2>
+<label>Image condition <select id="condition"><option value="clean">Original</option><option value="blur">Blur</option><option value="dim">Low light</option><option value="glare">Glare</option><option value="obstruction">Obstruction</option></select></label>
+<div id="quality" aria-live="polite"></div>
+<p id="note"></p>
+</section></div>
+<h2>CPU benchmark</h2>
+<div class="table"><table><thead><tr><th>Model</th><th>Size</th><th>Median</th><th>95th percentile</th><th>Throughput</th><th>Sampled RSS</th><th>Log</th></tr></thead><tbody id="runs"></tbody></table></div>
+<p>200 timed frames per model. Includes preprocessing, inference and box filtering. Excludes video decoding, tracking and rendering.</p>
+<section class="cost"><h2>Review cost calculator</h2>
+<p>Illustrative inputs for one installation. Change the assumptions to estimate annual savings.</p>
+<div class="inputs"><label>Hours of footage / year<input type="number" id="hours" value="600" min="0"></label>
+<label>Review cost (£ / h)<input type="number" id="rate" value="20" min="0"></label>
+<label>Footage reviewed (%)<input type="number" id="review" value="70" min="0" max="100"></label>
+<label>Installed cost (£)<input type="number" id="capital" value="1800" min="0"></label>
+<label>Annual upkeep (£)<input type="number" id="upkeep" value="600" min="0"></label></div>
+<output id="savings" aria-live="polite"></output>
+<p>Assumes one hour of manual work per hour of footage. Excludes the cost of missed fish, downtime and regulatory review.</p></section>
+<footer>Pacific Islands Fisheries Science Center · NOAA MOUSS &nbsp; / &nbsp; Model by Michael Akridge · YOLO11n</footer>
+</main>
+</body></html>

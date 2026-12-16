@@ -1,0 +1,8 @@
+# Sources and terms
+
+The project code and derivative model are distributed under the GNU Affero General Public License version 3. See LICENSE. Redistribution and network use may carry source-sharing obligations. Keep the licence, provenance and source available. Review the applicable terms before integrating the model into a proprietary product.
+
+- Original weights by Michael Akridge, [grayscale YOLO11n](https://huggingface.co/akridge/yolo11-fish-detector-grayscale/tree/ee89537a26ba73122c1ca99c58ff23a91b361fda/train/weights). The upstream ONNX export is included as models/fish.onnx. Its metadata identifies [Ultralytics 8.3.49](https://github.com/ultralytics/ultralytics/tree/v8.3.49) and AGPL-3.0. The derivative models/fish-int8.onnx was generated on 16 December 2026 with calibrate.py. Original training and export resources belong to the upstream project.
+- Images and annotations from [MOUSS grayscale small](https://huggingface.co/datasets/akridge/MOUSS_fish_imagery_dataset_grayscale_small/tree/fc8851db5ff372a0528e600a1f6d6098df34917f), DOI 10.57967/hf/3340. The dataset card identifies these as public-domain NOAA Open Data. The original README and licence are in data. The demo uses raw/00000.jpg through raw/00033.jpg, rendered with overlays and slowed to 5 fps. The packaged MP4 was transcoded to H.264 for browser playback.
+- Pacific Islands Fisheries Science Center, 2024. [Bottomfish Fishery-Independent Survey in Hawaii, experimental camera surveys 2011–2015](https://www.fisheries.noaa.gov/inport/item/55928). No government endorsement is implied.
+- Zhang et al., [ByteTrack: Multi-Object Tracking by Associating Every Detection Box](https://arxiv.org/abs/2110.06864), ECCV 2022. The tracker here is independently implemented.
